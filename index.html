@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furnex - Premium Furniture Store</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛋️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#DC2626',
+                        secondary: '#FBBF24',
+                        accent: '#FEF3C7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="bg-gradient-to-br from-primary to-secondary p-3 rounded-lg">
+                        <i class='bx bxs-home-heart text-white text-2xl'></i>
+                    </div>
+                    <span class="text-3xl font-bold">
+                        <span class="text-primary">Fur</span><span class="text-secondary">nex</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex space-x-8 items-center">
+                    <li><a href="#home" class="text-gray-700 hover:text-primary transition">Home</a></li>
+                    <li><a href="#products" class="text-gray-700 hover:text-primary transition">Products</a></li>
+                    <li><a href="#categories" class="text-gray-700 hover:text-primary transition">Categories</a></li>
+                    <li><a href="#about" class="text-gray-700 hover:text-primary transition">About</a></li>
+                    <li><a href="#contact" class="text-gray-700 hover:text-primary transition">Contact</a></li>
+                    <li>
+                        <button id="cart-btn" class="relative bg-primary text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                            <i class='bx bx-cart text-xl'></i>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-secondary text-black text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-3xl text-gray-700">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <ul class="px-4 py-4 space-y-3">
+                <li><a href="#home" class="block text-gray-700 hover:text-primary">Home</a></li>
+                <li><a href="#products" class="block text-gray-700 hover:text-primary">Products</a></li>
+                <li><a href="#categories" class="block text-gray-700 hover:text-primary">Categories</a></li>
+                <li><a href="#about" class="block text-gray-700 hover:text-primary">About</a></li>
+                <li><a href="#contact" class="block text-gray-700 hover:text-primary">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 bg-gradient-to-br from-accent via-white to-red-50 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                        Transform Your Space with 
+                        <span class="text-primary">Premium</span> 
+                        <span class="text-secondary">Furniture</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg">
+                        Discover our curated collection of modern furniture designed to elevate your living spaces. Quality craftsmanship meets contemporary design.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#products" class="bg-primary text-white px-8 py-4 rounded-lg hover:bg-red-700 transition font-semibold">
+                            Shop Now
+                        </a>
+                        <a href="#categories" class="border-2 border-primary text-primary px-8 py-4 rounded-lg hover:bg-primary hover:text-white transition font-semibold">
+                            Browse Categories
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=600&fit=crop" alt="Modern Living Room" class="rounded-2xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl">
+                        <p class="text-4xl font-bold text-primary">500+</p>
+                        <p class="text-gray-600">Happy Customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Shop by <span class="text-primary">Category</span></h2>
+                <p class="text-gray-600">Find exactly what you need for every room</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <button onclick="filterCategory('all')" class="category-btn bg-gradient-to-br from-primary to-red-700 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-grid-alt text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">All Products</h3>
+                </button>
+                <button onclick="filterCategory('sofas')" class="category-btn bg-gradient-to-br from-secondary to-yellow-600 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-chair text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Sofas</h3>
+                </button>
+                <button onclick="filterCategory('chairs')" class="category-btn bg-gradient-to-br from-primary to-red-700 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bxs-chair text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Chairs</h3>
+                </button>
+                <button onclick="filterCategory('tables')" class="category-btn bg-gradient-to-br from-secondary to-yellow-600 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-table text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Tables</h3>
+                </button>
+                <button onclick="filterCategory('beds')" class="category-btn bg-gradient-to-br from-primary to-red-700 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-bed text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Beds</h3>
+                </button>
+                <button onclick="filterCategory('storage')" class="category-btn bg-gradient-to-br from-secondary to-yellow-600 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-cabinet text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Storage</h3>
+                </button>
+                <button onclick="filterCategory('office')" class="category-btn bg-gradient-to-br from-primary to-red-700 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-briefcase text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Office</h3>
+                </button>
+                <button onclick="filterCategory('outdoor')" class="category-btn bg-gradient-to-br from-secondary to-yellow-600 text-white p-8 rounded-xl hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class='bx bx-sun text-4xl mb-3'></i>
+                    <h3 class="font-bold text-lg">Outdoor</h3>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Our <span class="text-primary">Products</span></h2>
+                <p class="text-gray-600">Premium furniture for every space</p>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="flex justify-center items-center gap-2">
+                <!-- Pagination buttons will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800&h=600&fit=crop" alt="About Furnex" class="rounded-2xl shadow-xl">
+                </div>
+                <div class="space-y-6">
+                    <h2 class="text-4xl font-bold">Why Choose <span class="text-primary">Furnex</span>?</h2>
+                    <p class="text-gray-600 text-lg">
+                        At Furnex, we believe that furniture is more than just functional pieces—it's about creating spaces that inspire and comfort. With over a decade of experience, we curate only the finest furniture that combines style, durability, and affordability.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary text-white p-3 rounded-lg">
+                                <i class='bx bx-check text-2xl'></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Premium Quality</h3>
+                                <p class="text-gray-600">Handpicked materials and expert craftsmanship</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-secondary text-white p-3 rounded-lg">
+                                <i class='bx bx-check text-2xl'></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Fast Delivery</h3>
+                                <p class="text-gray-600">Quick and reliable shipping to your doorstep</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary text-white p-3 rounded-lg">
+                                <i class='bx bx-check text-2xl'></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Easy Ordering</h3>
+                                <p class="text-gray-600">Order directly via WhatsApp for instant support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-primary to-red-700 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-lg mb-8 opacity-90">Subscribe to get special offers, design inspiration, and more</p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-lg text-gray-800 focus:outline-none focus:ring-4 focus:ring-secondary">
+                <button class="bg-secondary text-black px-8 py-4 rounded-lg hover:bg-yellow-500 transition font-semibold">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="bg-gradient-to-br from-primary to-secondary p-2 rounded-lg">
+                            <i class='bx bxs-home-heart text-white text-xl'></i>
+                        </div>
+                        <span class="text-2xl font-bold">
+                            <span class="text-primary">Fur</span><span class="text-secondary">nex</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Premium furniture for modern living spaces. Quality you can trust.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="bg-gray-800 p-2 rounded-lg hover:bg-primary transition">
+                            <i class='bx bxl-facebook text-xl'></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-lg hover:bg-primary transition">
+                            <i class='bx bxl-instagram text-xl'></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-lg hover:bg-primary transition">
+                            <i class='bx bxl-twitter text-xl'></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-secondary transition">Home</a></li>
+                        <li><a href="#products" class="hover:text-secondary transition">Products</a></li>
+                        <li><a href="#categories" class="hover:text-secondary transition">Categories</a></li>
+                        <li><a href="#about" class="hover:text-secondary transition">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Categories</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-secondary transition">Sofas</a></li>
+                        <li><a href="#" class="hover:text-secondary transition">Chairs</a></li>
+                        <li><a href="#" class="hover:text-secondary transition">Tables</a></li>
+                        <li><a href="#" class="hover:text-secondary transition">Beds</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Us</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i class='bx bx-phone text-secondary'></i>
+                            <span>07072132898</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class='bx bx-envelope text-secondary'></i>
+                            <span>info@furnex.com</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class='bx bx-map text-secondary'></i>
+                            <span>Lagos, Nigeria</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 Furnex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="p-6 border-b flex justify-between items-center flex-shrink-0">
+                <h2 class="text-2xl font-bold">Your Cart</h2>
+                <button id="close-cart" class="text-3xl text-gray-500 hover:text-gray-700">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <div id="cart-items" class="p-6 overflow-y-auto flex-1" style="max-height: calc(90vh - 220px);">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="p-6 border-t bg-gray-50 flex-shrink-0">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xl font-bold">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-primary">$0</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-green-600 text-white py-4 rounded-lg hover:bg-green-700 transition font-semibold flex items-center justify-center gap-2">
+                    <i class='bx bxl-whatsapp text-2xl'></i>
+                    Order via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="App.js"></script>
+</body>
+</html>

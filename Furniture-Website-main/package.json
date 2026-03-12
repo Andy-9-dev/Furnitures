@@ -1,0 +1,12 @@
+{
+  "name": "furnex-furniture-store",
+  "version": "1.0.0",
+  "description": "Premium Furniture E-commerce Website",
+  "scripts": {
+    "dev": "npx live-server --port=3000 --open=index.html",
+    "start": "npx live-server --port=3000 --open=index.html"
+  },
+  "keywords": ["furniture", "ecommerce", "tailwind"],
+  "author": "Furnex Team",
+  "license": "MIT"
+}
